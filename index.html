@@ -105,15 +105,6 @@ ol.tracks{list-style:none;padding:0;margin:10px 0 0;counter-reset:t}
 #letter p:first-child,#letter p:nth-last-child(-n+3){font-family:"Reenie Beanie",cursive;font-size:1.9rem;color:var(--red)}
 .lettercard{background:var(--paper)}
 
-/* photos */
-.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.ph{margin:0;background:var(--paper);padding:8px 8px 6px;box-shadow:0 6px 14px #0002;cursor:zoom-in;border:0;color:var(--ink);text-align:left;display:block;width:100%;transition:transform .25s}
-.ph:hover{transform:translateY(-3px) rotate(-.4deg)}
-.ph .im{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#e9e5dc;overflow:hidden}
-.ph img{max-width:100%;max-height:100%;object-fit:contain}
-.ph .im.cover img{width:100%;height:100%;object-fit:cover}
-.ph figcaption,.ph .cap{display:block;font:.82rem "Pixelify Sans",monospace;text-transform:uppercase;padding:6px 2px 0;opacity:.8}
-
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:#0c0b0a;color:#f2ede4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;touch-action:pan-y}
@@ -141,7 +132,6 @@ footer{text-align:center;font:1.8rem "Reenie Beanie",cursive;color:var(--red);pa
  .sl{margin-right:16%}
  .two{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start;gap:40px}
  .two.rev{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
- .gal{grid-template-columns:repeat(5,1fr);gap:18px}
  .stick{position:sticky;top:calc(var(--navh) + 18px)}
  .card{padding:24px}
  #stage{margin:-24px -24px 10px}
@@ -151,7 +141,7 @@ footer{text-align:center;font:1.8rem "Reenie Beanie",cursive;color:var(--red);pa
 <nav class="nav" aria-label="Sections"><div class="navin">
 <a class="brand" href="#cover">Put Me On</a>
 <div class="links">
-<a href="#cover">Cover</a><a href="#scene">The Scene</a><a href="#sidea">Side A</a><a href="#vault">Add a Song</a><a href="#note">Note from Kia</a><a href="#photos">Photos</a>
+<a href="#cover">Cover</a><a href="#scene">The Scene</a><a href="#sidea">Side A</a><a href="#vault">Add a Song</a><a href="#note">Note from Kia</a>
 </div></div></nav>
 
 <main>
@@ -210,11 +200,6 @@ footer{text-align:center;font:1.8rem "Reenie Beanie",cursive;color:var(--red);pa
 <div class="card lettercard"><button id="t0" aria-expanded="false" aria-controls="letter">Track 00: a note from Kia</button><div id="letter" hidden></div></div>
 </section>
 </div>
-
-<section class="sec" id="photos">
-<div class="sechead"><h2>Photos</h2><span class="px">Tap a photo to open it</span></div>
-<div class="gal" id="gal"></div>
-</section>
 <footer>kia + skeet · 12.25.26</footer>
 </main>
 
@@ -348,10 +333,6 @@ wrap.onclick=toggleSleeve;wrap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.
 setTimeout(()=>{if(!calm&&!wrap.classList.contains('open')){wrap.classList.add('peek');wrap.querySelector('.disc').style.transform='translateX(10%) rotate(25deg)';setTimeout(()=>{if(!wrap.classList.contains('open'))wrap.querySelector('.disc').style.transform=''},1100)}},700);
 
 /* ---------- photos + lightbox ---------- */
-const gal=$('gal');
-PHOTOS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='ph';b.setAttribute('aria-label','Open '+p[2]);
- const im=document.createElement('span');im.className='im'+(i<2?' cover':'');const img=document.createElement('img');img.src=p[1];img.alt=p[2];img.loading='lazy';im.append(img);
- const c=document.createElement('span');c.className='cap';c.textContent=p[2];b.append(im,c);b.onclick=()=>openLb(i);gal.append(b)});
 document.querySelectorAll('#stage .bg').forEach(img=>{img.addEventListener('click',()=>openLb(+img.dataset.ph))});
 $('coverImg').style.cursor='zoom-in';
 let lbI=0,lastFocus=null;
@@ -369,6 +350,6 @@ $('lb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTou
 /* ---------- nav highlight ---------- */
 const navLinks=[...document.querySelectorAll('.links a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
-['cover','scene','sidea','vault','note','photos'].forEach(id=>io.observe($(id)));
+['cover','scene','sidea','vault','note'].forEach(id=>io.observe($(id)));
 navLinks[0].classList.add('on');
 </script>
